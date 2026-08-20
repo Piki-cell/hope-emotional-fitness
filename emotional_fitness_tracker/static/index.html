@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emotional Fitness Tracker | HOPE Score & Myokine AI</title>
+  <!-- Google Fonts & Chart.js -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Feather Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+  <!-- SIMULATED DEMO DATA NOTIFICATION BANNER -->
+  <div class="demo-banner">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <span class="badge">SIMULATED / DEMO DATA</span>
+      <span>Research Prototype: <em>"Performance Analysis of Exercise-Induced Myokine Response Using IL-6 Sensors and Heartbeat Detectors for Stress Monitoring"</em> (SRM IST)</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span id="hardware-mode-text" style="font-size: 0.78rem; opacity: 0.9;">Mode: Synthetic Simulation Benchmark</span>
+      <button id="toggle-sensor-btn" class="btn-secondary" style="padding: 3px 10px; font-size: 0.72rem;">Connect BLE Gateway</button>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="top-nav">
+    <div class="logo-group">
+      <div class="logo-icon">H</div>
+      <div>
+        <div class="logo-title">HOPE Emotional Fitness</div>
+        <div class="logo-subtitle">Health & Optimism via Physiological & Emotional Resilience</div>
+      </div>
+    </div>
+
+    <div class="nav-controls">
+      <!-- Participant Switcher (Table 1) -->
+      <div class="participant-select-wrapper">
+        <label for="participant-select"><i data-feather="user" style="width: 14px; height: 14px; vertical-align: middle;"></i> Participant:</label>
+        <select id="participant-select">
+          <option value="P4">Participant 4 (Paper Primary - 24M)</option>
+          <option value="P1">Participant 1 (23M)</option>
+          <option value="P2">Participant 2 (26F)</option>
+          <option value="P3">Participant 3 (22M)</option>
+          <option value="P5">Participant 5 (25F)</option>
+          <option value="P6">Participant 6 (23F)</option>
+          <option value="P7">Participant 7 (27M)</option>
+        </select>
+      </div>
+
+      <div id="sensor-status-badge" class="card-badge badge-amber" style="display: flex; align-items: center; gap: 4px;">
+        <span style="width: 6px; height: 6px; border-radius: 50%; background: #F59E0B; display: inline-block;"></span>
+        <span>Demo Benchmark Active</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="container">
+    <div class="dashboard-grid">
+
+      <!-- 1. HERO HOPE SCORE CARD -->
+      <section class="card hope-hero-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title"><i data-feather="activity" style="width: 16px; color: var(--cyan-neon);"></i> Hybrid HOPE Score</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Hybrid HOPE Score = &alpha; &times; HOPE Score<sub>(IL-6)</sub> + &beta; &times; Normalized HOPE Score<sub>(HR)</sub></div>
+          </div>
+          <span id="resilience-category-badge" class="card-badge badge-emerald">Optimal Adaptation</span>
+        </div>
+
+        <div class="hope-gauge-container">
+          <div class="gauge-circle">
+            <svg class="gauge-svg" viewBox="0 0 180 180">
+              <defs>
+                <linearGradient id="cyan-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00F0FF" />
+                  <stop offset="100%" stop-color="#8B5CF6" />
+                </linearGradient>
+              </defs>
+              <circle class="gauge-bg" cx="90" cy="90" r="75" />
+              <circle id="hope-gauge-circle" class="gauge-progress" cx="90" cy="90" r="75" />
+            </svg>
+            <div class="gauge-center-text">
+              <div id="hope-score-val" class="gauge-value">88.5</div>
+              <div class="gauge-max">/ 100 Scale</div>
+            </div>
+          </div>
+
+          <div id="resilience-narrative" style="text-align: center; font-size: 0.8rem; color: var(--text-secondary); margin-top: 8px; max-width: 90%;">
+            Exceptional exercise-induced myokine release coupled with target cardiovascular intensity.
+          </div>
+
+          <!-- Pre vs Post HOPE -->
+          <div class="hope-sub-metrics" style="width: 100%;">
+            <div class="sub-metric-item">
+              <span class="sub-metric-label">Pre-Workout HOPE</span>
+              <span id="pre-hope-val" class="sub-metric-value" style="color: var(--text-muted);">15.0</span>
+            </div>
+            <div class="sub-metric-item">
+              <span class="sub-metric-label">Post-Workout HOPE</span>
+              <span id="post-hope-val" class="sub-metric-value" style="color: var(--cyan-neon);">88.5</span>
+            </div>
+          </div>
+
+          <!-- Interactive Alpha / Beta Sliders -->
+          <div class="weight-sliders-box" style="width: 100%;">
+            <div class="slider-row">
+              <span style="color: var(--cyan-neon); font-weight: 600;">IL-6 Weight (&alpha;): <span id="alpha-val-display">0.50</span></span>
+              <span style="color: var(--purple-neon); font-weight: 600;">HR Weight (&beta;): <span id="beta-val-display">0.50</span></span>
+            </div>
+            <input type="range" id="alpha-slider" class="weight-range" min="0" max="1" step="0.05" value="0.5">
+            <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--text-muted); margin-top: 4px;">
+              <span>Pure HR Proxy (&alpha;=0, &beta;=1)</span>
+              <span>Default Hybrid (&alpha;=0.5, &beta;=0.5)</span>
+              <span>Pure Biosensor (&alpha;=1, &beta;=0)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. BIOMARKER & CARDIOVASCULAR METRICS (SPAN 7) -->
+      <section class="card metric-grid-span-7">
+        <div class="card-header">
+          <div class="card-title"><i data-feather="cpu" style="width: 16px; color: var(--purple-neon);"></i> Physiological & Molecular Telemetry</div>
+          <span class="card-badge badge-cyan">Sweat Biosensor + Heartbeat</span>
+        </div>
+
+        <div class="metric-stats-row">
+          <!-- IL-6 Sweat Biosensor -->
+          <div class="stat-box" style="border-left: 3px solid var(--purple-neon);">
+            <div class="stat-box-title">Sweat Biosensor IL-6 (pg/mL)</div>
+            <div class="stat-box-val"><span id="post-il6-val">5.50</span> <span class="stat-box-unit">pg/mL</span></div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 4px;">
+              Pre: <span id="pre-il6-val">0.20</span> | Delta: <strong id="il6-delta-val" style="color: var(--purple-neon);">+5.30 pg/mL</strong>
+            </div>
+          </div>
+
+          <!-- Exercise Heart Rate -->
+          <div class="stat-box" style="border-left: 3px solid var(--rose-neon);">
+            <div class="stat-box-title">Exercise Pulse / Heart Rate</div>
+            <div class="stat-box-val"><span id="current-hr-val">180</span> <span class="stat-box-unit">bpm</span></div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 4px;">
+              Rest: <span id="resting-hr-val">85</span> bpm | Max: <span id="max-hr-val">195</span> bpm
+            </div>
+          </div>
+
+          <!-- Sleep & Autonomic Recovery -->
+          <div class="stat-box" style="border-left: 3px solid var(--emerald-neon);">
+            <div class="stat-box-title">Recovery Readiness</div>
+            <div class="stat-box-val"><span id="sleep-recovery-score">84</span> <span class="stat-box-unit">/100</span></div>
+            <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 4px;">
+              HRV: <strong id="hrv-val" style="color: var(--emerald-neon);">62 ms</strong> | Sleep: <span id="sleep-total-hrs">7.8</span>h
+            </div>
+          </div>
+        </div>
+
+        <!-- Research Paper Table 1 Activity Matrix -->
+        <div style="margin-top: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase;">
+              <i data-feather="grid" style="width: 13px; vertical-align: middle;"></i> Paper Table 1 Heart Rate Dynamics Matrix
+            </div>
+            <span style="font-size: 0.72rem; color: var(--text-muted);">Recorded across daily routines</span>
+          </div>
+
+          <div class="table-matrix-grid">
+            <div class="matrix-pill">
+              <div class="matrix-pill-label">Before Sleep</div>
+              <div id="tb-before-sleep" class="matrix-pill-val">90</div>
+            </div>
+            <div class="matrix-pill">
+              <div class="matrix-pill-label">After Sleep (Rest)</div>
+              <div id="tb-after-sleep" class="matrix-pill-val">85</div>
+            </div>
+            <div class="matrix-pill">
+              <div class="matrix-pill-label">Before Bath</div>
+              <div id="tb-before-bath" class="matrix-pill-val">80</div>
+            </div>
+            <div class="matrix-pill">
+              <div class="matrix-pill-label">After Bath</div>
+              <div id="tb-after-bath" class="matrix-pill-val">97</div>
+            </div>
+            <div class="matrix-pill">
+              <div class="matrix-pill-label">Before Eating</div>
+              <div id="tb-before-eating" class="matrix-pill-val">90</div>
+            </div>
+            <div class="matrix-pill">
+              <div class="matrix-pill-label">After Eating</div>
+              <div id="tb-after-eating" class="matrix-pill-val">110</div>
+            </div>
+            <div class="matrix-pill">
+              <div class="matrix-pill-label">Before Exercise</div>
+              <div id="tb-before-exercise" class="matrix-pill-val">90</div>
+            </div>
+            <div class="matrix-pill" style="border-color: rgba(0, 240, 255, 0.4); background: rgba(0, 240, 255, 0.08);">
+              <div class="matrix-pill-label" style="color: var(--cyan-neon);">After Exercise (Peak)</div>
+              <div id="tb-after-exercise" class="matrix-pill-val" style="color: #FFFFFF;">180</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. LONGITUDINAL TREND CHARTS -->
+      <section class="card chart-card-half">
+        <div class="card-header">
+          <div class="card-title"><i data-feather="trending-up" style="width: 16px; color: var(--cyan-neon);"></i> 7-Day HOPE & IL-6 Dynamics</div>
+          <span class="card-badge badge-purple">Myokine vs Recovery</span>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="hopeTrendChart"></canvas>
+        </div>
+      </section>
+
+      <section class="card chart-card-half">
+        <div class="card-header">
+          <div class="card-title"><i data-feather="heart" style="width: 16px; color: var(--rose-neon);"></i> Pulse Rate Variation Across Activities</div>
+          <span class="card-badge badge-rose">Paper Benchmark (Table 1)</span>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="hrDynamicsChart"></canvas>
+        </div>
+      </section>
+
+      <!-- 4. WORKOUT SIMULATION STUDIO (SPAN 6) -->
+      <section class="card simulator-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title"><i data-feather="play-circle" style="width: 16px; color: var(--cyan-neon);"></i> Workout Simulation Studio</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">Simulate an exercise session and run deterministic HOPE engine live</div>
+          </div>
+          <span class="card-badge badge-cyan">Interactive Lab</span>
+        </div>
+
+        <form id="simulator-form" class="sim-form-grid" onsubmit="return false;">
+          <div class="sim-input-group">
+            <label for="sim-activity-select">Sport / Activity</label>
+            <select id="sim-activity-select">
+              <option value="Running">Running / Jogging</option>
+              <option value="Cycling">Outdoor / Indoor Cycling</option>
+              <option value="HIIT Training">High-Intensity Interval (HIIT)</option>
+              <option value="Strength">Strength & Resistance</option>
+              <option value="Swimming">Swimming Laps</option>
+            </select>
+          </div>
+
+          <div class="sim-input-group">
+            <label for="sim-intensity-select">Intensity Level</label>
+            <select id="sim-intensity-select">
+              <option value="high" selected>High (Paper Peak ~85-90% HRmax)</option>
+              <option value="moderate">Moderate (Aerobic ~65% HRmax)</option>
+              <option value="extreme">Extreme (Near Max VO2)</option>
+              <option value="low">Low (Active Recovery)</option>
+            </select>
+          </div>
+
+          <div class="sim-input-group">
+            <label for="sim-duration-input">Duration (Minutes)</label>
+            <input type="number" id="sim-duration-input" min="10" max="120" value="45">
+          </div>
+
+          <div class="sim-input-group">
+            <label for="sim-pre-il6-input">Pre-Workout IL-6 (pg/mL)</label>
+            <input type="number" id="sim-pre-il6-input" step="0.01" min="0.05" max="2.0" value="0.20">
+          </div>
+
+          <div style="grid-column: span 2; margin-top: 8px;">
+            <button id="simulate-workout-btn" type="button" class="btn-primary" style="width: 100%;">
+              <i data-feather="zap" style="width: 16px; vertical-align: middle;"></i> Simulate & Compute Hybrid HOPE Score
+            </button>
+          </div>
+        </form>
+
+        <!-- Live Formula Breakdown Box -->
+        <div id="formula-breakdown-box" style="margin-top: 16px; padding: 12px; background: rgba(0, 0, 0, 0.35); border-radius: 10px; border: 1px solid var(--border-color); font-size: 0.78rem;">
+          <div style="font-weight: 700; color: var(--cyan-neon); margin-bottom: 6px; display: flex; justify-content: space-between;">
+            <span><i data-feather="code" style="width: 13px; vertical-align: middle;"></i> Deterministic Math Engine Breakdown</span>
+            <span style="font-family: var(--font-mono); color: var(--emerald-neon);">Eqs (1) - (4) Active</span>
+          </div>
+          <div id="formula-breakdown-details" style="font-family: var(--font-mono); color: var(--text-secondary); line-height: 1.6;">
+            IL-6 Component: ((5.50 - 0.20) / 5.30) &times; 100 = <strong>100.0</strong><br>
+            Normalized HR: [((180 - 85) &times; 1.0) &times; 100] / (195 - 85) = <strong>86.4</strong><br>
+            Hybrid HOPE: 0.5 &times; 100.0 + 0.5 &times; 86.4 = <strong style="color: var(--cyan-neon);">93.2</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. "ASK YOUR FITNESS AI" AGENT PANEL (SPAN 6) -->
+      <section class="card ai-agent-section">
+        <div class="card-header">
+          <div>
+            <div class="card-title"><i data-feather="message-square" style="width: 16px; color: var(--purple-neon);"></i> Ask Your Fitness AI Agent</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">Research-grounded tool-calling agent (interprets deterministic HOPE engine)</div>
+          </div>
+          <span class="card-badge badge-purple">Autonomous Agent</span>
+        </div>
+
+        <div class="chat-box-container">
+          <!-- Message history -->
+          <div id="chat-messages" class="chat-messages">
+            <!-- Initial Greeting -->
+            <div class="message-item assistant">
+              <div class="message-bubble">
+                Hello! I am your research-grounded <strong>Emotional Fitness AI Agent</strong>. I analyze your sweat biosensor IL-6 myokine levels, heart rate dynamics, and sleep recovery to give you personalized wellness guidance.
+                <div class="recommendation-box" style="margin-top: 8px;">
+                  Click any quick prompt below or type your question to analyze your recovery readiness and HOPE Score.
+                </div>
+                <div class="disclaimer-text">
+                  Non-Clinical: This tool tracks physiological & emotional resilience and does not provide medical diagnoses.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Prompt Chips -->
+          <div class="prompt-chips-wrapper">
+            <button class="chip-btn" data-query="Should I work out today?"><i data-feather="zap" style="width: 12px; vertical-align: middle;"></i> Should I work out today?</button>
+            <button class="chip-btn" data-query="Why did my HOPE Score change?"><i data-feather="help-circle" style="width: 12px; vertical-align: middle;"></i> Why did my HOPE Score change?</button>
+            <button class="chip-btn" data-query="What happened to my HR after my workout?"><i data-feather="heart" style="width: 12px; vertical-align: middle;"></i> HR Dynamics</button>
+            <button class="chip-btn" data-query="Give me a workout based on my current recovery."><i data-feather="target" style="width: 12px; vertical-align: middle;"></i> Recommend Workout</button>
+            <button class="chip-btn" data-query="Explain my HOPE Score in simple language."><i data-feather="info" style="width: 12px; vertical-align: middle;"></i> Explain HOPE Score</button>
+            <button class="chip-btn" data-query="What should I improve in my recovery?"><i data-feather="moon" style="width: 12px; vertical-align: middle;"></i> Recovery Tips</button>
+          </div>
+
+          <!-- Input Bar -->
+          <div class="chat-input-row">
+            <input type="text" id="chat-input" placeholder="Ask about workouts, recovery, IL-6 myokines, or your HOPE Score...">
+            <button id="send-chat-btn" class="btn-primary" style="padding: 10px 16px;"><i data-feather="send" style="width: 15px;"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. RECENT WORKOUTS TABLE (SPAN 12) -->
+      <section class="card workout-history-card">
+        <div class="card-header">
+          <div class="card-title"><i data-feather="list" style="width: 16px; color: var(--cyan-neon);"></i> Recent Workout Sessions & Molecular History</div>
+          <span class="card-badge badge-cyan">Longitudinal Logs</span>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="workout-table">
+            <thead>
+              <tr>
+                <th>Date / Time</th>
+                <th>Activity</th>
+                <th>Duration</th>
+                <th>Distance / Cals</th>
+                <th>Peak HR</th>
+                <th>IL-6 Pre &rarr; Post</th>
+                <th>Pre HOPE</th>
+                <th>Post HOPE</th>
+                <th>Hybrid HOPE</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="workout-table-body">
+              <!-- Dynamically rendered -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+  <script>
+    feather.replace();
+  </script>
+</body>
+</html>
