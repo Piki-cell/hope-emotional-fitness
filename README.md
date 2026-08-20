@@ -1,43 +1,29 @@
-# 🧠 Hope Emotional Fitness Tracker
+# Hope Emotional Fitness Tracker 💙
 
-A web-based **Emotional Fitness Tracker** designed to analyze the positive impact of physical exercise on mental well-being.
+A fitness-based emotional wellness platform that explores the relationship between physical exercise, physiological signals, and emotional well-being.
 
-The project explores the relationship between **exercise-induced myokine response, heart rate, and stress levels**, with the goal of providing users with a simple indicator of their emotional fitness.
+## 🌱 About the Project
 
-## 🚀 Live Demo
+The Hope Emotional Fitness Tracker is designed to study how exercise-induced physiological changes can be used to understand emotional fitness.
 
-👉 https://hope-emotional-fitness.onrender.com
+The project focuses on **IL-6 (Interleukin-6)** as an exercise-related myokine and combines it with **heart-rate-based measurements** to provide an accessible indicator of post-exercise emotional wellness.
 
-## 🎯 Project Objective
+## 🎯 Objectives
 
-The main objective of this project is to investigate how physical exercise can influence emotional well-being.
+- Monitor physiological changes before and after exercise
+- Study exercise-induced IL-6 response
+- Use heart-rate data as a complementary physiological indicator
+- Develop a simple emotional fitness visualization platform
+- Provide an interpretable **Hope Score** based on physiological changes
 
-The system uses:
+## ⚙️ Key Features
 
-- ❤️ Heart Rate data
-- 🧬 IL-6 (Interleukin-6) myokine measurements
-- 🏃 Exercise-related physiological responses
-- 📊 Performance and stress analysis
-
-These parameters are used to generate a **Hope Score**, representing the potential positive impact of exercise on emotional fitness.
-
-## 💡 Key Features
-
-- 📊 Exercise and physiological data analysis
-- ❤️ Heartbeat-based stress monitoring
-- 🧬 IL-6 based myokine analysis
-- 🧠 Emotional fitness tracking
-- 📈 Interactive dashboard
-- 🌐 Web-based interface
-- ☁️ Cloud deployment using Render
-
-## 🧮 Hope Score
-
-The project uses the following concept for calculating the Hope Score:
-
-**Hope Score = ((IL-6 Post Exercise − IL-6 Pre Exercise) / Baseline Threshold) × 100**
-
-The score can be used as an indicator of the user's exercise-induced physiological response.
+- 📊 Physiological data visualization
+- ❤️ Heart-rate based monitoring
+- 🧬 IL-6 / myokine-based analysis
+- 📈 Pre- and post-exercise comparison
+- 💙 Hope Score visualization
+- 🌐 Web-based dashboard
 
 ## 🛠️ Technologies Used
 
@@ -45,12 +31,24 @@ The score can be used as an indicator of the user's exercise-induced physiologic
 - FastAPI
 - Uvicorn
 - HTML / CSS / JavaScript
-- Data Analysis
-- Machine Learning concepts
+- Data Analysis & Visualization
 - Git & GitHub
 - Render
 
-## 📁 Project Structure
+## 🧠 Project Concept
+
+The platform follows a simple workflow:
+
+Exercise → Physiological Response → Data Analysis → Hope Score → Emotional Fitness Insight
+
+## 🚀 Live Demo
+
+**Hope Emotional Fitness Tracker:**  
+https://hope-emotional-fitness.onrender.com
+
+> The application is deployed using Render and may take a few seconds to respond if the free instance has been inactive.
+
+## 📂 Project Structure
 
 ```text
 hope-emotional-fitness/
